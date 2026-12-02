@@ -1,0 +1,34 @@
+type Expense {
+  id: Int
+  expenseDate: String
+  description: String
+  category: String
+  amount: Float
+  paymentMethod: String
+  isRecurring: Boolean
+  isEssential: Boolean
+  notes: String
+  remainingBudget: Float
+}
+
+input ExpenseInput {
+  expenseDate: String!
+  description: String!
+  category: String!
+  amount: Float!
+  paymentMethod: String!
+  isRecurring: Boolean
+  isEssential: Boolean
+  notes: String
+}
+
+extend type Query {
+  expenses: [Expense!]!
+  expenseById(id: Int!): Expense
+}
+
+extend type Mutation {
+  createExpense(input: ExpenseInput!): Expense!
+  updateExpense(id: Int!, input: ExpenseInput!): Expense!
+  deleteExpense(id: Int!): Boolean!
+}

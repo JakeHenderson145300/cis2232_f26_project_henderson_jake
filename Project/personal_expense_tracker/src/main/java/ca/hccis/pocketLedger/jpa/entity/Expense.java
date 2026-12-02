@@ -32,7 +32,10 @@ public class Expense {
     private String description;
 
     @NotBlank(message = "Please select a category.")
-    @Size(max = 50)
+    @Pattern(
+            regexp = "Groceries|Dining Out|Transportation|Housing/Utilities|School|Personal|Entertainment|Other",
+            message = "Category must be one of: Groceries, Dining Out, Transportation, Housing/Utilities, School, Personal, Entertainment, Other"
+    )
     @Column(name = "category", nullable = false, length = 50)
     private String category;
 
@@ -42,7 +45,10 @@ public class Expense {
     private Double amount;
 
     @NotBlank(message = "Please select a payment method.")
-    @Size(max = 50)
+    @Pattern(
+            regexp = "Cash|Debit|Credit Card|e-Transfer|Pre-authorized",
+            message = "Payment method must be one of: Cash, Debit, Credit Card, e-Transfer, Pre-authorized"
+    )
     @Column(name = "paymentMethod", nullable = false, length = 50)
     private String paymentMethod;
 
