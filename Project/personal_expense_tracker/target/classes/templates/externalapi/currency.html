@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: headerFragment}">
+    <title id="pageTitle">CAD Currency Converter</title>
+</head>
+<body>
+<nav th:replace="~{fragments/navHeader :: navbar}"></nav>
+
+<div class="container">
+    <h2 class="title is-2 has-text-centered" style="color: #00796B; margin-top: 20px;">
+        CAD Currency Converter
+    </h2>
+    <p class="subtitle is-6 has-text-centered">
+        Convert between CAD and any foreign currency using Frankfurter API rates and check your $2,000.00 CAD monthly budget impact
+    </p>
+
+    <!-- Error Message -->
+    <div th:if="${currencyConverterEntity.errorMessage != null}"
+         class="notification is-danger is-light"
+         style="max-width: 600px; margin: 0 auto 20px auto;">
+        <span th:text="${currencyConverterEntity.errorMessage}"></span>
+    </div>
+
+    <!-- Input Form -->
+    <div class="box" style="max-width: 600px; margin: 0 auto 24px auto; border-top: 4px solid #00796B;">
+        <form th:action="@{/currency/submit}" th:object="${currencyConverterEntity}" method="post">
+
+            <div class="field">
+                <label class="label">Conversion Direction</label>
+                <div class="control">
+                    <div class="select is-fullwidth">
+                        <select th:field="*{direction}">
+                            <option value="TO_CAD">Foreign Currency &rarr; CAD (Convert a foreign expense to CAD)</option>
+                            <option value="FROM_CAD">CAD &rarr; Foreign Currency (See how much foreign currency CAD buys)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="field">
+                <label class="label">Foreign Currency</label>
+                <div class="control">
+                    <div class="select is-fullwidth">
+                        <select th:field="*{foreignCurrency}">
+                            <option th:each="entry : ${currencies}"
+                                    th:value="${entry.key}"
+                                    th:text="${entry.value}">
+                                USD - United States Dollar ($)
+                            </option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="field">
+                <label class="label">Amount</label>
+                <div class="control">
+                    <input class="input" type="number" step="0.01" min="0.01"
+                           th:field="*{amount}" required="required" placeholder="100.00"/>
+                </div>
+            </div>
+
+            <div class="field">
+                <label class="label">Rate Date (Optional — leave blank for latest rate)</label>
+                <div class="control">
+                    <input class="input" type="date" th:field="*{date}" th:attr="max=${maxDate}"/>
+                </div>
+            </div>
+
+            <div class="field has-text-centered" style="margin-top: 20px;">
+                <button type="submit" class="button"
+                        style="background-color: #00796B; color: #FFFFFF; font-weight: bold;">
+                    Convert
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Conversion Result Box -->
+    <div th:if="${currencyConverterEntity.exchangeRate != null}"
+         class="box" style="max-width: 600px; margin: 0 auto 30px auto; border-left: 5px solid #00796B; background-color: #E0F2F1;">
+
+        <h4 class="title is-4" style="color: #00796B; margin-bottom: 12px;">
+            <span th:text="${#numbers.formatDecimal(currencyConverterEntity.amount, 1, 'COMMA', 2, 'POINT')} + ' ' + ${currencyConverterEntity.baseCode}">100.00 USD</span>
+            =
+            <span th:text="${#numbers.formatDecimal(currencyConverterEntity.convertedAmount, 1, 'COMMA', 2, 'POINT')} + ' ' + ${currencyConverterEntity.quoteCode}">138.50 CAD</span>
+        </h4>
+
+        <p class="is-size-6" style="margin-bottom: 6px;">
+            <strong>Exchange Rate (<span th:text="${currencyConverterEntity.rateDate}">2026-12-06</span>):</strong>
+            1 <span th:text="${currencyConverterEntity.baseCode}">USD</span> =
+            <span th:text="${#numbers.formatDecimal(currencyConverterEntity.exchangeRate, 1, 4)}">1.3850</span>
+            <span th:text="${currencyConverterEntity.quoteCode}">CAD</span>
+        </p>
+
+        <p class="is-size-6">
+            <strong>PocketLedger Monthly Budget Impact ($2,000.00 CAD):</strong>
+            <span style="color: #00796B; font-weight: bold;"
+                  th:text="'$' + ${#numbers.formatDecimal(currencyConverterEntity.cadAmount, 1, 'COMMA', 2, 'POINT')} + ' CAD (' + ${currencyConverterEntity.budgetPercent} + '% of monthly budget)'">
+                $138.50 CAD (6.93% of monthly budget)
+            </span>
+        </p>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>
