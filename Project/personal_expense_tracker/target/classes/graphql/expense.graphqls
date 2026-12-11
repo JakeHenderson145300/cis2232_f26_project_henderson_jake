@@ -22,12 +22,12 @@ input ExpenseInput {
   notes: String
 }
 
-extend type Query {
+type Query {
   expenses: [Expense!]!
   expenseById(id: Int!): Expense
 }
 
-extend type Mutation {
+type Mutation {
   createExpense(input: ExpenseInput!): Expense!
   updateExpense(id: Int!, input: ExpenseInput!): Expense!
   deleteExpense(id: Int!): Boolean!

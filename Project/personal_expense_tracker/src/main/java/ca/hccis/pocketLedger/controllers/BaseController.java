@@ -1,21 +1,15 @@
 package ca.hccis.pocketLedger.controllers;
 
-import ca.hccis.pocketLedger.jpa.entity.SquashSkills;
-import org.springframework.ui.Model;
 import ca.hccis.pocketLedger.repositories.CodeValueRepository;
-import ca.hccis.pocketLedger.repositories.SkillsAssessmentSquashTechnicalRepository;
 import ca.hccis.pocketLedger.util.CisUtility;
-
 import jakarta.servlet.http.HttpSession;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import java.util.ArrayList;
-
 /**
- * Base controller which control general functionality in the app.
+ * Base controller which controls general functionality in the app.
  *
  * @since 20220624
  * @author BJM
@@ -24,11 +18,9 @@ import java.util.ArrayList;
 public class BaseController {
 
     private final CodeValueRepository _cvr;
-    private final SkillsAssessmentSquashTechnicalRepository _sastr;
 
     @Autowired
-    public BaseController(SkillsAssessmentSquashTechnicalRepository sastr, CodeValueRepository cvr) {
-        _sastr = sastr;
+    public BaseController(CodeValueRepository cvr) {
         _cvr = cvr;
     }
 
@@ -40,17 +32,9 @@ public class BaseController {
      */
     @RequestMapping("/")
     public String home(HttpSession session, Model model) {
-
-
         //BJM 20200602 Issue#1 Set the current date in the session
         String currentDate = CisUtility.getCurrentDate("yyyy-MM-dd");
         session.setAttribute("currentDate", currentDate);
-
-        //BusPassBO.setBusPassTypes(_cvr, session);
-        ArrayList<SquashSkills> assessments = new ArrayList();
-        _sastr.findAll().forEach(assessments::add);
-        assessments.sort((a, b) -> a.getTechnicalScore().compareTo(b.getTechnicalScore()));
-        model.addAttribute("assessments", assessments);
 
         return "index";
     }
@@ -66,3 +50,4 @@ public class BaseController {
         return "other/about";
     }
 }
+

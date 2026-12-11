@@ -10,7 +10,7 @@ html{
     --main-color-light: #20B2AA;
     --main-color-primary: #00796B;
     --main-color-dark: #1a252f;
-    --main-color-text: #000000;
+    --main-color-text: #ffffff;
     --main-color-bright:#f8f9fa;
 
 }
@@ -333,4 +333,9 @@ Arrange invoice list tittle and add button
 .tableStyles th:last-child,
 .tableStyles td:last-child {
     padding-right: 10px;
+}
+
+.navbar-dropdown a.navbar-item.accent:hover,
+.navbar-dropdown a.navbar-item.accent:focus {
+    color: #000000 !important;
 }

@@ -1,73 +1,27 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
-<head th:include="fragments/head :: headerFragment">
+<head th:replace="fragments/head :: headerFragment">
     <title id="pageTitle">PocketLedger - Personal Expense Tracker</title>
-    <!--        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>-->
 </head>
 <body>
 <nav th:replace="fragments/navHeader :: navbar"></nav>
 
-<!--        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>-->
-<div style="width:600px; height:350px;">
-    <canvas id="assessmentChart"></canvas>
+<div class="container has-text-centered" style="margin-top: 3rem; margin-bottom: 3rem;">
+    <h1 class="title is-2" style="color: #00796B;">PocketLedger</h1>
+    <p class="subtitle is-5">Personal Expense Tracker &amp; Monthly Budget Manager</p>
+    <p style="max-width: 600px; margin: 1.5rem auto;">
+        Record daily transactions, categorize your spending, and track your remaining monthly budget and safe daily allowance.
+    </p>
+    <div class="buttons is-centered" style="margin-top: 2rem;">
+        <a th:href="@{/expense}" class="button is-medium" style="background-color: #00796B; color: #ffffff;">
+            View Expenses
+        </a>
+        <a th:href="@{/report/pocketLedger/criteria}" class="button is-medium is-outlined" style="border-color: #00796B; color: #00796B;">
+            Expense Reports
+        </a>
+    </div>
 </div>
 
-<script th:inline="javascript">
-    const assessmentData = [[${assessments}]]; //Note possible syntax warning issue but functions correctly.
-    console.log('Assessment Data:', assessmentData);
-
-    const athleteNames = assessmentData.map(item => item.athleteName);
-
-    //const forehandDrives = [1,2,3];
-    const forehandDrives = assessmentData.map(item => item.forehandDrives);
-    const technicalScores = assessmentData.map(item => item.technicalScore);
-
-    const ctx = document.getElementById('assessmentChart');
-
-    new Chart(ctx, {
-        type: 'bar',
-        data: {
-            labels: athleteNames,
-            datasets: [{
-                label: 'FH Drives',
-                data: forehandDrives,
-                borderWidth: 1,
-                // --- ADD TRENDLINE CONFIG HERE ---
-                trendlineLinear: {
-                    style: 'rgba(255, 99, 132, .8)',
-                    lineStyle: 'solid', // "solid", "dashed"
-                    width: 3
-                }
-            },
-                {
-                    label: 'Technical Score',
-                    data: technicalScores,
-                    borderWidth: 1,
-                    // --- ADD TRENDLINE CONFIG HERE ---
-                    trendlineLinear: {
-                        style: 'rgba(255, 99, 132, .8)',
-                        lineStyle: 'solid', // "solid", "dashed"
-                        width: 3
-                    }
-                }
-
-
-            ]
-        },
-        options: {
-            scales: {
-                y: {
-                    beginAtZero: true
-                }
-            }
-        }
-    })
-    ;
-</script>
-
-
 <footer th:replace="fragments/footer :: footer"></footer>
-
-
 </body>
 </html>
